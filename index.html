@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço da Moda</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ead2b7;
+  color: #241710;
+}
+
+header {
+  background: #f4dfc7;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 3px solid #b40000;
+}
+
+header h1 {
+  color: #b40000;
+  font-size: 30px;
+}
+
+nav {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: #241710;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.banner img {
+  width: 100%;
+  display: block;
+}
+
+.botao-banner {
+  position: absolute;
+  left: 38%;
+  top: 73%;
+  width: 27%;
+  height: 13%;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+.produtos {
+  padding: 45px 18px;
+  text-align: center;
+  background: #ead2b7;
+}
+
+.produtos h2 {
+  color: #9e0000;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.lista-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.produto {
+  background: #fffaf4;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 3px 10px #00000018;
+}
+
+.produto img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.produto h3 {
+  margin: 12px 0;
+}
+
+.preco {
+  color: #000;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.comprar {
+  display: block;
+  background: #b40000;
+  color: white;
+  padding: 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.comprar:hover {
+  background: #800000;
+}
+
+footer {
+  background: #8f0000;
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ESPAÇO DA MODA</h1>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <img src="banner-principal.png" alt="Espaço da Moda">
+
+  <a class="botao-banner"
+     href="#produtos"
+     aria-label="Abrir loja"></a>
+</section>
+
+<section class="produtos" id="produtos">
+  <h2>Nossos Produtos</h2>
+
+  <div class="lista-produtos">
+
+    <div class="produto">
+      <img src="camiseta-branca.jpg" alt="Camiseta básica branca">
+      <h3>Camiseta Básica</h3>
+      <p class="preco">R$ 25,00</p>
+      <a class="comprar" href="#contato">Comprar</a>
+    </div>
+
+    <div class="produto">
+      <img src="camiseta-preta.jpg" alt="Camiseta básica preta">
+      <h3>Camiseta Básica</h3>
+      <p class="preco">R$ 25,00</p>
+      <a class="comprar" href="#contato">Comprar</a>
+    </div>
+
+    <div class="produto">
+      <img src="vestido.jpg" alt="Vestido">
+      <h3>Vestido</h3>
+      <p class="preco">R$ 25,00</p>
+      <a class="comprar" href="#contato">Comprar</a>
+    </div>
+
+    <div class="produto">
+      <img src="calca-masculina.jpg" alt="Calça masculina">
+      <h3>Calça Masculina</h3>
+      <p class="preco">R$ 25,00</p>
+      <a class="comprar" href="#contato">Comprar</a>
+    </div>
+
+    <div class="produto">
+      <img src="calca-feminina.jpg" alt="Calça feminina">
+      <h3>Calça Feminina</h3>
+      <p class="preco">R$ 25,00</p>
+      <a class="comprar" href="#contato">Comprar</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="sobre" class="produtos">
+  <h2>Sobre nossa loja</h2>
+  <p>Moda, estilo e novidades para você.</p>
+</section>
+
+<footer id="contato">
+  <h2>ESPAÇO DA MODA</h2>
+  <p>Entre em contato conosco.</p>
+</footer>
+
+</body>
+</html>
