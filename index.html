@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -97,7 +98,190 @@ nav a {
   display: none;
 }
 
-/* PRODUTOS */
+/* ÁREA DE FOTOS SOBREPOSTAS */
+.destaques {
+  padding: 40px 15px 50px;
+  text-align: center;
+  overflow: hidden;
+  background: #ead2b7;
+}
+
+.destaques h2 {
+  color: #9e0000;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.destaques .orientacao {
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.carrossel {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 410px;
+  margin: auto;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.foto-produto {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: min(72vw, 300px);
+  height: 380px;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffaf4;
+  box-shadow: 0 8px 22px #00000035;
+  cursor: pointer;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  padding: 0;
+}
+
+.foto-produto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.foto-produto .nome-foto {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 12px 18px;
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+  background: linear-gradient(transparent, #000000c9);
+}
+
+.controles-carrossel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 8px;
+}
+
+.controles-carrossel button {
+  background: #b40000;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.controles-carrossel button:hover {
+  background: #800000;
+}
+
+.indicador {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* PÁGINA COMPLETA DO PRODUTO */
+.pagina-produto {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  background: #ead2b7;
+}
+
+.pagina-produto.aberta {
+  display: block;
+}
+
+.topo-detalhes {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f4dfc7;
+  padding: 14px;
+  border-bottom: 2px solid #b40000;
+}
+
+.voltar {
+  background: #b40000;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.conteudo-detalhes {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 18px 45px;
+  text-align: center;
+}
+
+.imagem-detalhe {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  background: #fffaf4;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px #00000020;
+}
+
+.nome-detalhe {
+  color: #9e0000;
+  font-size: 27px;
+  margin: 22px 0 12px;
+}
+
+.preco-detalhe {
+  font-size: 24px;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 18px;
+}
+
+.descricao-detalhe {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.botao-comprar-detalhe {
+  display: block;
+  max-width: 350px;
+  margin: auto;
+  padding: 16px;
+  background: #b40000;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.botao-comprar-detalhe:hover {
+  background: #800000;
+}
+
+/* CATÁLOGO TRADICIONAL */
 .produtos {
   padding: 45px 18px;
   text-align: center;
@@ -185,17 +369,26 @@ footer {
   .produto img {
     height: 170px;
   }
+
+  .carrossel {
+    height: 390px;
+  }
+
+  .foto-produto {
+    height: 355px;
+    width: min(74vw, 290px);
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header id="inicio">
   <h1>ESPAÇO DA MODA</h1>
 
   <nav>
-    <a href="#">Início</a>
+    <a href="#inicio">Início</a>
     <a href="#produtos">Produtos</a>
     <a href="#sobre">Sobre</a>
     <a href="#contato">Contato</a>
@@ -204,7 +397,6 @@ footer {
 
 <!-- BANNER DE ENTRADA -->
 <section class="banner">
-
   <picture>
     <source
       media="(orientation: landscape)"
@@ -218,10 +410,23 @@ footer {
   <button class="botao-banner" onclick="entrarNaLoja()">
     Abrir loja
   </button>
-
 </section>
 
-<!-- PRODUTOS -->
+<!-- FOTOS SOBREPOSTAS -->
+<section class="destaques" id="destaques">
+  <h2>Conheça nossos destaques</h2>
+  <p class="orientacao">Deslize para ver os produtos ou toque em uma foto.</p>
+
+  <div class="carrossel" id="carrossel"></div>
+
+  <div class="controles-carrossel">
+    <button onclick="mudarProduto(-1)" aria-label="Produto anterior">‹</button>
+    <span class="indicador" id="indicador">1 / 5</span>
+    <button onclick="mudarProduto(1)" aria-label="Próximo produto">›</button>
+  </div>
+</section>
+
+<!-- CATÁLOGO TRADICIONAL -->
 <section class="produtos" id="produtos">
   <h2>Nossos Produtos</h2>
 
@@ -275,18 +480,211 @@ footer {
   <p>Entre em contato conosco.</p>
 </footer>
 
-<script>
-function entrarNaLoja() {
+<!-- TELA DE DETALHES DO PRODUTO -->
+<section class="pagina-produto" id="paginaProduto">
 
+  <div class="topo-detalhes">
+    <button class="voltar" onclick="voltarParaLoja()">
+      ← Voltar à loja
+    </button>
+  </div>
+
+  <div class="conteudo-detalhes">
+    <img class="imagem-detalhe" id="imagemDetalhe" src="" alt="">
+
+    <h2 class="nome-detalhe" id="nomeDetalhe"></h2>
+
+    <p class="preco-detalhe" id="precoDetalhe"></p>
+
+    <p class="descricao-detalhe" id="descricaoDetalhe"></p>
+
+    <a
+      class="botao-comprar-detalhe"
+      href="https://www.instagram.com/Manoel_ejd/"
+      target="_blank"
+      rel="noopener noreferrer">
+      Comprar pelo Instagram
+    </a>
+  </div>
+
+</section>
+
+<script>
+
+/* ENTRAR NA LOJA */
+function entrarNaLoja() {
   document.querySelector('.banner').classList.add('escondido');
 
   document.body.style.overflow = 'auto';
 
-  document.getElementById('produtos').scrollIntoView({
+  document.getElementById('destaques').scrollIntoView({
     behavior: 'smooth'
   });
-
 }
+
+/* DADOS DOS PRODUTOS */
+const produtosDestaque = [
+  {
+    nome: "Camiseta Básica Branca",
+    imagem: "camiseta-branca.jpg",
+    preco: "R$ 25,00",
+    descricao: "Camiseta básica branca. Uma opção versátil para diferentes combinações."
+  },
+  {
+    nome: "Camiseta Básica Preta",
+    imagem: "camiseta-preta.jpg",
+    preco: "R$ 25,00",
+    descricao: "Camiseta básica preta. Uma peça prática para compor diferentes estilos."
+  },
+  {
+    nome: "Vestido",
+    imagem: "vestido.jpg",
+    preco: "R$ 25,00",
+    descricao: "Vestido feminino. Consulte pelo Instagram os detalhes e a disponibilidade."
+  },
+  {
+    nome: "Calça Masculina",
+    imagem: "calca-masculina.jpg",
+    preco: "R$ 25,00",
+    descricao: "Calça masculina. Consulte pelo Instagram os detalhes e a disponibilidade."
+  },
+  {
+    nome: "Calça Feminina",
+    imagem: "calca-feminina.jpg",
+    preco: "R$ 25,00",
+    descricao: "Calça feminina. Consulte pelo Instagram os detalhes e a disponibilidade."
+  }
+];
+
+let produtoAtual = 0;
+let inicioToque = 0;
+let arrastou = false;
+
+/* MONTAR AS FOTOS SOBREPOSTAS */
+function mostrarCarrossel() {
+  const carrossel = document.getElementById('carrossel');
+  carrossel.innerHTML = '';
+
+  produtosDestaque.forEach((produto, indice) => {
+    const foto = document.createElement('button');
+
+    foto.className = 'foto-produto';
+    foto.type = 'button';
+    foto.setAttribute('aria-label', 'Ver ' + produto.nome);
+
+    foto.innerHTML = `
+      <img src="${produto.imagem}" alt="${produto.nome}">
+      <span class="nome-foto">${produto.nome}</span>
+    `;
+
+    foto.addEventListener('click', () => {
+      if (arrastou) {
+        arrastou = false;
+        return;
+      }
+
+      abrirProduto(indice);
+    });
+
+    carrossel.appendChild(foto);
+  });
+
+  atualizarCarrossel();
+}
+
+/* POSICIONAR AS FOTOS */
+function atualizarCarrossel() {
+  const fotos = document.querySelectorAll('.foto-produto');
+
+  fotos.forEach((foto, indice) => {
+    let distancia = indice - produtoAtual;
+
+    if (distancia > 2) {
+      distancia -= produtosDestaque.length;
+    }
+
+    if (distancia < -2) {
+      distancia += produtosDestaque.length;
+    }
+
+    foto.style.zIndex = 10 - Math.abs(distancia);
+    foto.style.opacity = Math.abs(distancia) > 2 ? '0' : '1';
+    foto.style.pointerEvents = Math.abs(distancia) > 2 ? 'none' : 'auto';
+
+    const deslocamento = distancia * 75;
+    const escala = distancia === 0 ? 1 : 0.84;
+
+    foto.style.transform =
+      `translateX(calc(-50% + ${deslocamento}px)) scale(${escala})`;
+  });
+
+  document.getElementById('indicador').textContent =
+    `${produtoAtual + 1} / ${produtosDestaque.length}`;
+}
+
+/* TROCAR DE PRODUTO */
+function mudarProduto(direcao) {
+  produtoAtual += direcao;
+
+  if (produtoAtual >= produtosDestaque.length) {
+    produtoAtual = 0;
+  }
+
+  if (produtoAtual < 0) {
+    produtoAtual = produtosDestaque.length - 1;
+  }
+
+  atualizarCarrossel();
+}
+
+/* DETECTAR DESLIZAMENTO */
+const areaCarrossel = document.getElementById('carrossel');
+
+areaCarrossel.addEventListener('pointerdown', (evento) => {
+  inicioToque = evento.clientX;
+  arrastou = false;
+});
+
+areaCarrossel.addEventListener('pointerup', (evento) => {
+  const distancia = evento.clientX - inicioToque;
+
+  if (Math.abs(distancia) > 45) {
+    arrastou = true;
+
+    if (distancia < 0) {
+      mudarProduto(1);
+    } else {
+      mudarProduto(-1);
+    }
+  }
+});
+
+/* ABRIR A PÁGINA COMPLETA */
+function abrirProduto(indice) {
+  const produto = produtosDestaque[indice];
+
+  document.getElementById('imagemDetalhe').src = produto.imagem;
+  document.getElementById('imagemDetalhe').alt = produto.nome;
+
+  document.getElementById('nomeDetalhe').textContent = produto.nome;
+  document.getElementById('precoDetalhe').textContent = produto.preco;
+  document.getElementById('descricaoDetalhe').textContent = produto.descricao;
+
+  document.getElementById('paginaProduto').classList.add('aberta');
+
+  document.body.style.overflow = 'hidden';
+}
+
+/* VOLTAR PARA A LOJA */
+function voltarParaLoja() {
+  document.getElementById('paginaProduto').classList.remove('aberta');
+
+  document.body.style.overflow = 'auto';
+}
+
+/* INICIAR */
+mostrarCarrossel();
+
 </script>
 
 </body>
