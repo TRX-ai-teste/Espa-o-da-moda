@@ -11,7 +11,18 @@
   padding: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
+} 
+  <script>
+function entrarNaLoja() {
+  document.querySelector('.banner').classList.add('escondido');
+
+  document.body.style.overflow = 'auto';
+
+  document.getElementById('produtos').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
+</script>
 
 body { 
   overflow: hidden;
