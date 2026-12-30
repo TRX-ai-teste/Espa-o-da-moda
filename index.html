@@ -118,6 +118,47 @@ nav a {
   margin-bottom: 22px;
 }
 
+/* MOLDURA DO CARROSSEL */
+.moldura-carrossel {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* SETAS LATERAIS */
+.seta-carrossel {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #241710;
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seta-esquerda {
+  left: 0;
+}
+
+.seta-direita {
+  right: 0;
+}
+
+.seta-carrossel:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
 .carrossel {
   position: relative;
   width: 100%;
@@ -163,34 +204,6 @@ nav a {
   font-weight: bold;
   text-align: center;
   background: linear-gradient(transparent, #000000c9);
-}
-
-.controles-carrossel {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  margin-top: 8px;
-}
-
-.controles-carrossel button {
-  background: #b40000;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 43px;
-  height: 43px;
-  font-size: 23px;
-  cursor: pointer;
-}
-
-.controles-carrossel button:hover {
-  background: #800000;
-}
-
-.indicador {
-  font-weight: bold;
-  font-size: 15px;
 }
 
 /* PÁGINA COMPLETA DO PRODUTO */
@@ -418,8 +431,27 @@ footer {
   <h2>Conheça nossos destaques</h2>
   <p class="orientacao">Deslize para ver os produtos ou toque em uma foto.</p>
 
-  <div class="carrossel" id="carrossel"></div>
+  <div class="moldura-carrossel">
 
+    <button
+      class="seta-carrossel seta-esquerda"
+      type="button"
+      onclick="mudarProduto(-1)"
+      aria-label="Produto anterior">
+      ‹
+    </button>
+
+    <div class="carrossel" id="carrossel"></div>
+
+    <button
+      class="seta-carrossel seta-direita"
+      type="button"
+      onclick="mudarProduto(1)"
+      aria-label="Próximo produto">
+      ›
+    </button>
+
+  </div>
 </section>
 
 <!-- CATÁLOGO TRADICIONAL -->
@@ -613,9 +645,6 @@ function atualizarCarrossel() {
     foto.style.transform =
       `translateX(calc(-50% + ${deslocamento}px)) scale(${escala})`;
   });
-
-  document.getElementById('indicador').textContent =
-    `${produtoAtual + 1} / ${produtosDestaque.length}`;
 }
 
 /* TROCAR DE PRODUTO */
