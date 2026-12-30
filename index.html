@@ -11,20 +11,9 @@
   padding: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
-} 
-  <script>
-function entrarNaLoja() {
-  document.querySelector('.banner').classList.add('escondido');
-
-  document.body.style.overflow = 'auto';
-
-  document.getElementById('produtos').scrollIntoView({
-    behavior: 'smooth'
-  });
 }
-</script>
 
-body { 
+body {
   overflow: hidden;
   font-family: Arial, sans-serif;
   background: #ead2b7;
@@ -56,8 +45,7 @@ nav a {
   text-decoration: none;
   font-weight: bold;
 }
- 
-/* BANNER */
+
 /* BANNER DE ENTRADA */
 .banner {
   position: fixed;
@@ -89,30 +77,24 @@ nav a {
   left: 50%;
   bottom: 10%;
   transform: translateX(-50%);
-  display: block;
   background: #b40000;
   color: white;
   padding: 16px 35px;
+  border: none;
   border-radius: 40px;
-  text-decoration: none;
   font-size: 18px;
   font-weight: bold;
   box-shadow: 0 4px 12px #00000040;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .botao-banner:hover {
   background: #800000;
 }
 
-/* ESCONDER BANNER AO ENTRAR */
 .banner.escondido {
   display: none;
-}
-}
-<button class="botao-banner" onclick="entrarNaLoja()">
-  Abrir loja
-</button>
 }
 
 /* PRODUTOS */
@@ -220,7 +202,7 @@ footer {
   </nav>
 </header>
 
-<!-- BANNER -->
+<!-- BANNER DE ENTRADA -->
 <section class="banner">
 
   <picture>
@@ -233,9 +215,9 @@ footer {
       alt="Apresentação Espaço da Moda">
   </picture>
 
-  <a class="botao-banner" href="#produtos">
+  <button class="botao-banner" onclick="entrarNaLoja()">
     Abrir loja
-  </a>
+  </button>
 
 </section>
 
@@ -292,6 +274,20 @@ footer {
   <h2>ESPAÇO DA MODA</h2>
   <p>Entre em contato conosco.</p>
 </footer>
+
+<script>
+function entrarNaLoja() {
+
+  document.querySelector('.banner').classList.add('escondido');
+
+  document.body.style.overflow = 'auto';
+
+  document.getElementById('produtos').scrollIntoView({
+    behavior: 'smooth'
+  });
+
+}
+</script>
 
 </body>
 </html>
