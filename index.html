@@ -558,7 +558,9 @@ function entrarNaLoja() {
 }
 
 /* DADOS DOS PRODUTOS */
-const produtosDestaque = [
+const produtosDestaque = produtos.filter(
+  produto => produto.destaque
+);
   {
     nome: "Camiseta Básica Branca",
     imagem: "ca-branca.jpg",
