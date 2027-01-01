@@ -458,7 +458,13 @@ footer {
 <section class="produtos" id="produtos">
   <h2>Nossos Produtos</h2>
 
-  <div class="lista-produtos">
+<div class="filtros-categorias">
+  <button onclick="filtrarProdutos('todos')">Todos</button>
+  <button onclick="filtrarProdutos('feminino')">Feminino</button>
+  <button onclick="filtrarProdutos('masculino')">Masculino</button>
+</div>
+
+<div class="lista-produtos" id="listaProdutos"></div>
 
     <div class="produto">
       <img src="ca-branca.jpg" alt="Camiseta básica branca">
