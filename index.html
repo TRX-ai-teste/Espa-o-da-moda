@@ -557,41 +557,56 @@ function entrarNaLoja() {
   });
 }
 
-/* DADOS DOS PRODUTOS */
-const produtosDestaque = produtos.filter(
-  produto => produto.destaque
-);
+
+/* DADOS DE TODOS OS PRODUTOS */
+const produtos = [
   {
     nome: "Camiseta Básica Branca",
     imagem: "ca-branca.jpg",
     preco: "R$ 25,00",
-    descricao: "Camiseta básica branca. Uma opção versátil para diferentes combinações."
+    descricao: "Camiseta básica branca. Uma opção versátil para diferentes combinações.",
+    categorias: ["feminino", "masculino"],
+    destaque: true
   },
   {
     nome: "Camiseta Básica Preta",
     imagem: "ca-preta.jpg",
     preco: "R$ 25,00",
-    descricao: "Camiseta básica preta. Uma peça prática para compor diferentes estilos."
+    descricao: "Camiseta básica preta. Uma peça prática para diferentes estilos.",
+    categorias: ["feminino", "masculino"],
+    destaque: false
   },
   {
     nome: "Vestido",
     imagem: "vestido.jpg",
     preco: "R$ 25,00",
-    descricao: "Vestido feminino. Consulte pelo Instagram os detalhes e a disponibilidade."
+    descricao: "Vestido feminino. Consulte os detalhes e a disponibilidade.",
+    categorias: ["feminino"],
+    destaque: true
   },
   {
     nome: "Calça Masculina",
     imagem: "cal-masculina.jpg",
     preco: "R$ 25,00",
-    descricao: "Calça masculina. Consulte pelo Instagram os detalhes e a disponibilidade."
+    descricao: "Calça masculina. Consulte os detalhes e a disponibilidade.",
+    categorias: ["masculino"],
+    destaque: false
   },
   {
     nome: "Calça Feminina",
     imagem: "calca-feminina.jpg",
     preco: "R$ 25,00",
-    descricao: "Calça feminina. Consulte pelo Instagram os detalhes e a disponibilidade."
+    descricao: "Calça feminina. Consulte os detalhes e a disponibilidade.",
+    categorias: ["feminino"],
+    destaque: false
   }
 ];
+
+/* SOMENTE OS PRODUTOS ESCOLHIDOS */
+const produtosDestaque = produtos.filter(
+  produto => produto.destaque
+);
+
 
 let produtoAtual = 0;
 let inicioToque = 0;
